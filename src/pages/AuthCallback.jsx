@@ -16,7 +16,8 @@ export default function AuthCallback() {
 
     handleAuthCallback(window.location.search).then((res) => {
       if (res.ok) {
-        navigate(res.returnTo || "/account", { replace: true });
+        const target = !res.returnTo || res.returnTo === "/account" ? "/" : res.returnTo;
+        navigate(target, { replace: true });
       } else {
         setErrorMsg(res.error || "Could not complete sign in.");
       }
@@ -36,8 +37,8 @@ export default function AuthCallback() {
                 <span className="sos-cart__eyebrow-pill">Authentication Issue</span>
                 <h1>Sign-In Could Not Complete</h1>
                 <p>{errorMsg}</p>
-                <Link to="/account" className="sos-account__primary-btn">
-                  <span>Try Again</span>
+                <Link to="/" className="sos-account__primary-btn">
+                  <span>Back to Home</span>
                   <ArrowIcon />
                 </Link>
               </>
@@ -45,7 +46,7 @@ export default function AuthCallback() {
               <>
                 <span className="sos-cart__eyebrow-pill">Shopify Headless</span>
                 <h1>Signing You In...</h1>
-                <p>Verifying your secure Shopify session and loading your account.</p>
+                <p>Verifying your secure Shopify session...</p>
               </>
             )}
           </div>

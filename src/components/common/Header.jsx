@@ -5,13 +5,28 @@ import { img } from "../../data/assets.js";
 import { useStore } from "../../context/StoreContext.jsx";
 import { useCart } from "../../context/CartContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { SHOPIFY_ACCOUNT_URL } from "../../lib/shopify/index.js";
 import ProductCard from "../shop/ProductCard.jsx";
 
 export default function Header() {
   const { products } = useStore();
   const { cartCount, openCart, toggleMenu, isMenuOpen } = useCart();
-  const { isLoggedIn, customer } = useAuth();
+  const { isLoggedIn, customer, isCustomerAuthConfigured, login } = useAuth();
   const { pathname } = useLocation();
+
+  const handleAccountClick = () => {
+    if (!isLoggedIn && isCustomerAuthConfigured) {
+      login({ returnTo: pathname || "/" }).catch(() => {
+        if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
+          window.location.href = SHOPIFY_ACCOUNT_URL;
+        }
+      });
+      return;
+    }
+    if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
+      window.location.href = SHOPIFY_ACCOUNT_URL;
+    }
+  };
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCatalogHovered, setIsCatalogHovered] = useState(false);
   const [isSearchHovered, setIsSearchHovered] = useState(false);
@@ -146,15 +161,16 @@ export default function Header() {
                 )}
               </div>
 
-              <Link
+              <button
+                type="button"
                 className={`icon-btn icon-btn--account ${isLoggedIn ? "is-logged-in" : ""}`}
-                aria-label={isLoggedIn ? `Account (${customer?.name || "Signed in"})` : "Account"}
-                title={isLoggedIn ? `Signed in as ${customer?.name || customer?.email}` : "Login / Register"}
-                to="/account"
+                aria-label={isLoggedIn ? `Account (${customer?.name || "Signed in"})` : "Sign in"}
+                title={isLoggedIn ? `Signed in as ${customer?.name || customer?.email}` : "Sign in or create an account"}
+                onClick={handleAccountClick}
               >
                 <UserIcon />
                 {isLoggedIn && <span className="account-status-dot" aria-hidden="true" />}
-              </Link>
+              </button>
 
               <button
                 className="icon-btn icon-btn--cart"

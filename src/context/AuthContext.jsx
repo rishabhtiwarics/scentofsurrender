@@ -53,7 +53,7 @@ export function AuthProvider({ children }) {
     hydrateProfile();
   }, [hydrateProfile]);
 
-  const login = useCallback(async ({ returnTo = "/account" } = {}) => {
+  const login = useCallback(async ({ returnTo = "/" } = {}) => {
     setAuthError(null);
     try {
       await startShopifyCustomerLogin({ returnTo });

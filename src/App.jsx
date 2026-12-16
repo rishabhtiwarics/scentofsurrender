@@ -13,7 +13,6 @@ import ProductDetails from "./pages/ProductDetails.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Cart from "./pages/Cart.jsx";
-import Account from "./pages/Account.jsx";
 import AuthCallback from "./pages/AuthCallback.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
 
@@ -35,8 +34,8 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/account" element={<Account />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
+        <Route path="/account/callback" element={<AuthCallback />} />
       </Routes>
       <Footer />
       <FloatingVideoWidget />

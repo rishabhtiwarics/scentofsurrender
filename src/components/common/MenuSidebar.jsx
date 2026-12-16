@@ -4,11 +4,27 @@ import { ArrowIcon, CartIcon, CloseIcon } from "../icons/Icons.jsx";
 import { img } from "../../data/assets.js";
 import { useCart } from "../../context/CartContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { SHOPIFY_ACCOUNT_URL } from "../../lib/shopify/index.js";
 
 export default function MenuSidebar() {
   const { isMenuOpen, closeMenu, cartCount } = useCart();
-  const { isLoggedIn, customer } = useAuth();
+  const { isLoggedIn, customer, isCustomerAuthConfigured, login } = useAuth();
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+
+  const handleAccountClick = () => {
+    closeMenu();
+    if (!isLoggedIn && isCustomerAuthConfigured) {
+      login({ returnTo: window.location.pathname || "/" }).catch(() => {
+        if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
+          window.location.href = SHOPIFY_ACCOUNT_URL;
+        }
+      });
+      return;
+    }
+    if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
+      window.location.href = SHOPIFY_ACCOUNT_URL;
+    }
+  };
 
   return (
     <>
@@ -90,10 +106,14 @@ export default function MenuSidebar() {
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/account" onClick={closeMenu} className="menu-sidebar__link">
-                  <span>{isLoggedIn ? `My Account (${customer?.firstName || "Signed In"})` : "Login / Register"}</span>
+                <button
+                  type="button"
+                  onClick={handleAccountClick}
+                  className="menu-sidebar__link menu-sidebar__catalog-btn"
+                >
+                  <span>{isLoggedIn ? `My Account (${customer?.firstName || "Signed In"})` : "Sign In"}</span>
                   <ArrowIcon />
-                </NavLink>
+                </button>
               </li>
             </ul>
           </nav>
