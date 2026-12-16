@@ -1,5 +1,4 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { img } from "../data/assets.js";
 import {
   addCartLines,
   applyCartDiscountCodes,
@@ -12,28 +11,7 @@ import {
 
 const CartContext = createContext(null);
 const CART_ID_STORAGE_KEY = "sos_shopify_cart_id";
-const LOCAL_CART_STORAGE_KEY = "sos_local_cart_items";
-
-const defaultDemoCart = [
-  {
-    id: "liquid-gold-eau-de-parfum",
-    name: "Liquid Gold Eau de Parfum",
-    price: "Rs. 1,999",
-    priceNumber: 1999,
-    src: img("product/product1.webp"),
-    quantity: 1,
-    size: "100ml",
-  },
-  {
-    id: "noir-surrender",
-    name: "Noir Surrender",
-    price: "Rs. 1,799",
-    priceNumber: 1799,
-    src: img("product/product2.webp"),
-    quantity: 1,
-    size: "100ml",
-  },
-];
+const LOCAL_CART_STORAGE_KEY = "sos_cart_items";
 
 function isShopifyGid(id) {
   return typeof id === "string" && id.startsWith("gid://shopify/");
@@ -66,12 +44,13 @@ function resolveShopifyVariantId(product) {
 
 function readLocalCart() {
   try {
+    localStorage.removeItem("sos_local_cart_items");
     const raw = localStorage.getItem(LOCAL_CART_STORAGE_KEY);
-    if (!raw) return defaultDemoCart;
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : defaultDemoCart;
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return defaultDemoCart;
+    return [];
   }
 }
 

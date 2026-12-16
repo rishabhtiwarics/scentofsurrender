@@ -3,10 +3,11 @@ import { Link, NavLink } from "react-router-dom";
 import { ArrowIcon, CartIcon, CloseIcon } from "../icons/Icons.jsx";
 import { img } from "../../data/assets.js";
 import { useCart } from "../../context/CartContext.jsx";
-import { SHOPIFY_ACCOUNT_URL } from "../../lib/shopify/index.js";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function MenuSidebar() {
   const { isMenuOpen, closeMenu, cartCount } = useCart();
+  const { isLoggedIn, customer } = useAuth();
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
 
   return (
@@ -89,10 +90,10 @@ export default function MenuSidebar() {
                 </NavLink>
               </li>
               <li>
-                <a href={SHOPIFY_ACCOUNT_URL} onClick={closeMenu} className="menu-sidebar__link">
-                  <span>My Account</span>
+                <NavLink to="/account" onClick={closeMenu} className="menu-sidebar__link">
+                  <span>{isLoggedIn ? `My Account (${customer?.firstName || "Signed In"})` : "Login / Register"}</span>
                   <ArrowIcon />
-                </a>
+                </NavLink>
               </li>
             </ul>
           </nav>

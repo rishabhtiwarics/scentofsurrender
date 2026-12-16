@@ -34,6 +34,18 @@ export {
   formatSymbolMoney,
 };
 
+export {
+  isCustomerAuthConfigured,
+  SHOPIFY_CUSTOMER_CLIENT_ID,
+  getRedirectUri,
+  getLogoutUri,
+  startShopifyCustomerLogin,
+  completeShopifyCustomerCallback,
+  logoutShopifyCustomer,
+  fetchCustomerAccountProfile,
+  updateCustomerAccountName,
+} from "./customerAuth.js";
+
 // ============================================================================
 // Products & Collections
 // ============================================================================

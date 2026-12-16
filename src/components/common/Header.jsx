@@ -4,12 +4,13 @@ import { CartIcon, MenuIcon, SearchIcon, UserIcon, ArrowIcon } from "../icons/Ic
 import { img } from "../../data/assets.js";
 import { useStore } from "../../context/StoreContext.jsx";
 import { useCart } from "../../context/CartContext.jsx";
-import { SHOPIFY_ACCOUNT_URL } from "../../lib/shopify/index.js";
+import { useAuth } from "../../context/AuthContext.jsx";
 import ProductCard from "../shop/ProductCard.jsx";
 
 export default function Header() {
   const { products } = useStore();
   const { cartCount, openCart, toggleMenu, isMenuOpen } = useCart();
+  const { isLoggedIn, customer } = useAuth();
   const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCatalogHovered, setIsCatalogHovered] = useState(false);
@@ -145,13 +146,15 @@ export default function Header() {
                 )}
               </div>
 
-              <a
-                className="icon-btn icon-btn--account"
-                aria-label="Account"
-                href={SHOPIFY_ACCOUNT_URL}
+              <Link
+                className={`icon-btn icon-btn--account ${isLoggedIn ? "is-logged-in" : ""}`}
+                aria-label={isLoggedIn ? `Account (${customer?.name || "Signed in"})` : "Account"}
+                title={isLoggedIn ? `Signed in as ${customer?.name || customer?.email}` : "Login / Register"}
+                to="/account"
               >
                 <UserIcon />
-              </a>
+                {isLoggedIn && <span className="account-status-dot" aria-hidden="true" />}
+              </Link>
 
               <button
                 className="icon-btn icon-btn--cart"

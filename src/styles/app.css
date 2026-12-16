@@ -8974,3 +8974,500 @@ swiper-container {
         justify-content: space-between;
     }
 }
+
+/* ==========================================================================
+   Shopify Headless Customer Account Page & Status Dot
+   ========================================================================== */
+.icon-btn--account {
+    position: relative;
+}
+
+.account-status-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    border: 1.5px solid #ffffff;
+}
+
+.sos-account-page {
+    background: #fbfaf7;
+    color: #12160f;
+    min-height: 75vh;
+}
+
+.sos-account__section {
+    padding: 120px 24px 80px;
+}
+
+.sos-account__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sos-account__logout-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 162, 78, 0.5);
+    background: #ffffff;
+    color: #0c1411;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sos-account__logout-btn:hover {
+    background: #0c1411;
+    color: var(--gold-soft);
+    border-color: var(--gold);
+}
+
+.sos-account__callback-card {
+    max-width: 540px;
+    margin: 40px auto;
+    padding: 48px 36px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid rgba(200, 162, 78, 0.3);
+    box-shadow: 0 14px 40px rgba(12, 20, 17, 0.06);
+    text-align: center;
+}
+
+.sos-account__callback-card h1 {
+    font-size: 28px;
+    color: #0c1411;
+    margin: 8px 0 12px;
+}
+
+.sos-account__callback-card p {
+    font-size: 14.5px;
+    color: #6b665c;
+    margin: 0 0 24px;
+    line-height: 1.65;
+}
+
+.sos-account__badge-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #0c1411;
+    border: 1px solid var(--gold);
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Logged-out Auth Split Card */
+.sos-account__auth-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    gap: 44px;
+    padding: 48px 52px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #0c1411 0%, #15211b 58%, #1d271e 100%);
+    border: 1px solid rgba(200, 162, 78, 0.38);
+    box-shadow: 0 24px 60px rgba(10, 13, 11, 0.16);
+    color: var(--ivory);
+}
+
+.sos-account__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.sos-account__kicker-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(200, 162, 78, 0.16);
+    border: 1px solid rgba(200, 162, 78, 0.45);
+    color: var(--gold-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sos-account__kicker span:last-child {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+}
+
+.sos-account__auth-copy h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    color: #ffffff;
+    margin: 0 0 14px;
+    line-height: 1.18;
+}
+
+.sos-account__auth-copy > p {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: rgba(236, 231, 217, 0.8);
+    margin: 0 0 28px;
+    max-width: 520px;
+}
+
+.sos-account__primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color: #0c1411;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 12px 30px rgba(200, 162, 78, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sos-account__primary-btn svg:last-child {
+    width: 15px;
+    height: 15px;
+}
+
+.sos-account__primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(200, 162, 78, 0.42);
+}
+
+.sos-account__primary-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.sos-account__setup-hint {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(200, 162, 78, 0.28);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(236, 231, 217, 0.82);
+}
+
+.sos-account__setup-hint code {
+    color: var(--gold-soft);
+    font-size: 12px;
+}
+
+.sos-account__auth-perks {
+    padding: 28px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(200, 162, 78, 0.24);
+}
+
+.sos-account__auth-perks h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold-soft);
+    letter-spacing: 0.04em;
+}
+
+.sos-account__auth-perks ul {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sos-account__auth-perks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.sos-account__auth-perks li svg {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sos-account__auth-perks li strong {
+    display: block;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.sos-account__auth-perks li span {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(236, 231, 217, 0.72);
+}
+
+/* Logged-in Dashboard */
+.sos-account__dashboard {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.sos-account__profile-card,
+.sos-account__orders-card {
+    background: #ffffff;
+    border: 1px solid rgba(200, 162, 78, 0.28);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(12, 20, 17, 0.05);
+}
+
+.sos-account__profile-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(12, 20, 17, 0.07);
+}
+
+.sos-account__avatar-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #0c1411;
+    border: 1.5px solid var(--gold);
+    color: var(--gold-soft);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sos-account__profile-head h3 {
+    margin: 0 0 3px;
+    font-size: 18px;
+    color: #0c1411;
+}
+
+.sos-account__profile-head p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b665c;
+    word-break: break-word;
+}
+
+.sos-account__success-msg {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #2e7d32;
+    margin: 0 0 14px;
+}
+
+.sos-account__details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sos-account__details-list span {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8c8679;
+    margin-bottom: 4px;
+}
+
+.sos-account__details-list strong {
+    font-size: 14px;
+    color: #1a1d18;
+    line-height: 1.5;
+}
+
+.sos-account__edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sos-account__edit-form label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.sos-account__edit-form input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(200, 162, 78, 0.4);
+    background: #faf8f5;
+    font-size: 14px;
+    color: #12160f;
+}
+
+.sos-account__edit-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sos-account__ghost-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 162, 78, 0.45);
+    background: transparent;
+    color: #0c1411;
+    font-size: 13px;
+    font-weight: 600;
+    align-self: flex-start;
+    transition: background 0.2s ease;
+}
+
+.sos-account__ghost-btn:hover {
+    background: rgba(200, 162, 78, 0.14);
+}
+
+.sos-account__orders-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(200, 162, 78, 0.2);
+}
+
+.sos-account__orders-head h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #0c1411;
+}
+
+.sos-account__no-orders {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6b665c;
+}
+
+.sos-account__no-orders svg {
+    color: #8d6b16;
+    margin-bottom: 12px;
+}
+
+.sos-account__no-orders h4 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #0c1411;
+}
+
+.sos-account__no-orders p {
+    margin: 0 0 22px;
+    font-size: 14px;
+}
+
+.sos-account__orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sos-account__order-row {
+    padding: 18px;
+    border-radius: 14px;
+    background: #fbfaf7;
+    border: 1px solid rgba(200, 162, 78, 0.22);
+}
+
+.sos-account__order-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sos-account__order-top strong {
+    display: block;
+    font-size: 15.5px;
+    color: #0c1411;
+}
+
+.sos-account__order-top span {
+    font-size: 12.5px;
+    color: #7c7669;
+}
+
+.sos-account__order-right {
+    text-align: right;
+}
+
+.sos-account__order-pill {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(200, 162, 78, 0.16);
+    color: #8d6b16 !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.sos-account__order-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 13px;
+    color: #3f3d37;
+    margin-bottom: 12px;
+}
+
+.sos-account__track-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8d6b16;
+}
+
+.sos-account__track-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 960px) {
+    .sos-account__auth-card,
+    .sos-account__dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sos-account__auth-card {
+        padding: 34px 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sos-account__section {
+        padding: 96px 16px 60px;
+    }
+}
+
