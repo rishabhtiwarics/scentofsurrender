@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { useRef, useState } from "react";
 import { ArrowIcon, MutedIcon, PauseIcon, PlayIcon, UnmutedIcon } from "../icons/Icons.jsx";
 import { homeBannerPoster, middleVideo } from "../../data/assets.js";
@@ -35,7 +35,7 @@ export default function VideoShowcase() {
           onPlay={() => setPaused(false)}
           onPause={() => setPaused(true)}
         >
-          <source src={middleVideo} type="video/mp4" />
+          <source src={middleVideo} type="video/webm" />
         </video>
       </div>
 

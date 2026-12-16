@@ -5,7 +5,7 @@ import { img } from "../../data/assets.js";
 export default function InnerBanner({ title }) {
   return (
     <section className="inner-banner">
-      <img src={img("innerbanner.jpeg")} alt={title} />
+      <img src={img("innerbanner.webp")} alt={title} />
       <section className="inner-banner-wrapper">
         <div className="inner-banner__content">
           <div className="inner-banner__breadcrumb">

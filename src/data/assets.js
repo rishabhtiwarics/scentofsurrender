@@ -10,18 +10,18 @@ export const img = (path) => assetModules[`../IMG/${path}`];
 
 export const heroSlides = [
   {
-    src: img("bannerhome/bnnrhome1.jpeg"),
-    mobileSrc: img("bannerhome/mobilebnnrhome1.jpeg"),
+    src: img("bannerhome/bnnrhome1.webp"),
+    mobileSrc: img("bannerhome/mobilebnnrhome1.webp"),
     alt: "SOS Scent of Surrender home banner",
   },
   {
-    src: img("bannerhome/bnnrhome2.jpeg"),
-    mobileSrc: img("bannerhome/mobilebnnrhome2.jpeg"),
+    src: img("bannerhome/bnnrhome2.webp"),
+    mobileSrc: img("bannerhome/mobilebnnrhome2.webp"),
     alt: "SOS Liquid Gold Eau de Parfum",
   },
   {
-    src: img("bannerhome/bnnrhome3.jpeg"),
-    mobileSrc: img("bannerhome/mobilebnnrhome3.jpeg"),
+    src: img("bannerhome/bnnrhome3.webp"),
+    mobileSrc: img("bannerhome/mobilebnnrhome3.webp"),
     alt: "SOS fragrance collection",
   },
 ];
@@ -32,16 +32,16 @@ export const products = productData.map((product) => ({
 }));
 
 export const instagramPosts = [
-  img("instragram/inst1.jpeg"),
-  img("instragram/inst2.png"),
-  img("instragram/inst3.jpeg"),
-  img("instragram/inst4.jpeg"),
-  img("instragram/inst5.png"),
-  img("instragram/inst6.jpeg"),
-  img("instragram/inst7.jpeg"),
-  img("instragram/inst8.png"),
+  img("instragram/inst1.webp"),
+  img("instragram/inst2.webp"),
+  img("instragram/inst3.webp"),
+  img("instragram/inst4.webp"),
+  img("instragram/inst5.webp"),
+  img("instragram/inst6.webp"),
+  img("instragram/inst7.webp"),
+  img("instragram/inst8.webp"),
 ];
 
-export const middleVideo = img("middlevideo/video1.mp4");
-export const instagramVideo = img("instragram/instvideo.mp4");
-export const homeBannerPoster = img("homemdbnner.jpeg");
+export const middleVideo = img("middlevideo/video1.webm");
+export const instagramVideo = img("instragram/instvideo.webm");
+export const homeBannerPoster = img("homemdbnner.webp");

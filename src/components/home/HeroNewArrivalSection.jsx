@@ -1,22 +1,32 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../shop/ProductCard.jsx";
-import { products } from "../../data/assets.js";
+import { useStore } from "../../context/StoreContext.jsx";
 import { ArrowIcon } from "../icons/Icons.jsx";
 
 const visibleCount = 3;
 const slideDelay = 2600;
-const arrivalProducts = products.slice(0, 5);
 
 export default function HeroNewArrivalSection() {
+  const { newArrivals, products } = useStore();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const visibleProducts = useMemo(
-    () => Array.from({ length: visibleCount }, (_, index) => arrivalProducts[(activeIndex + index) % arrivalProducts.length]),
-    [activeIndex, arrivalProducts]
-  );
+  const arrivalProducts = useMemo(() => {
+    const source = newArrivals.length > 0 ? newArrivals : products;
+    return source.slice(0, 5);
+  }, [newArrivals, products]);
+
+  const visibleProducts = useMemo(() => {
+    if (arrivalProducts.length === 0) return [];
+    const count = Math.min(visibleCount, arrivalProducts.length);
+    return Array.from(
+      { length: count },
+      (_, index) => arrivalProducts[(activeIndex + index) % arrivalProducts.length]
+    );
+  }, [activeIndex, arrivalProducts]);
 
   useEffect(() => {
+    if (arrivalProducts.length <= 1) return undefined;
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % arrivalProducts.length);
     }, slideDelay);

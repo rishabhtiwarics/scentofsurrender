@@ -1,26 +1,28 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProductCard from "../shop/ProductCard.jsx";
-import { products } from "../../data/assets.js";
+import { useStore } from "../../context/StoreContext.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ARRIVALS = products.slice(0, 4);
-
-const ARRIVAL_ROWS = Array.from({ length: Math.ceil(ARRIVALS.length / 2) }, (_, index) =>
-  ARRIVALS.slice(index * 2, index * 2 + 2)
-);
-
 export default function NewArrivalSection() {
+  const { bestSellers, products } = useStore();
   const sectionRef = useRef(null);
   const cardsRef = useRef([]);
+
+  const arrivalRows = useMemo(() => {
+    const source = (bestSellers.length > 0 ? bestSellers : products).slice(0, 4);
+    return Array.from({ length: Math.ceil(source.length / 2) }, (_, index) =>
+      source.slice(index * 2, index * 2 + 2)
+    );
+  }, [bestSellers, products]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       cardsRef.current.forEach((cardWrap, index) => {
-        if (!cardWrap || index >= ARRIVAL_ROWS.length - 1) return;
+        if (!cardWrap || index >= arrivalRows.length - 1) return;
         const nextCard = cardsRef.current[index + 1];
         const innerCards = cardWrap.querySelectorAll(".new-arrival-card");
         if (!nextCard || !innerCards.length) return;
@@ -41,7 +43,7 @@ export default function NewArrivalSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [arrivalRows.length]);
 
   return (
     <section ref={sectionRef} className="new-arrival-section" data-framer-name="Best Seller Section">
@@ -61,7 +63,7 @@ export default function NewArrivalSection() {
         </motion.div>
 
         <div className="new-arrival-cards-stack">
-          {ARRIVAL_ROWS.map((row, rowIndex) => (
+          {arrivalRows.map((row, rowIndex) => (
             <div
               key={`arrival-row-${rowIndex}`}
               ref={(el) => {

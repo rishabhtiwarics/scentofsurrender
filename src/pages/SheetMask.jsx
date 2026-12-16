@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { img } from "../data/assets.js";
-import bannerSheetmaskImg from "../IMG/bnnersheetmask.png";
-import pack1Img from "../IMG/pack-1.png";
-import pack2Img from "../IMG/pack-2.png";
-import pack3Img from "../IMG/pack-3.png";
-import pack4Img from "../IMG/pack-4.png";
+import bannerSheetmaskImg from "../IMG/bnnersheetmask.webp";
+import pack1Img from "../IMG/pack-1.webp";
+import pack2Img from "../IMG/pack-2.webp";
+import pack3Img from "../IMG/pack-3.webp";
+import pack4Img from "../IMG/pack-4.webp";
 import { useCart } from "../context/CartContext.jsx";
 import { ArrowIcon } from "../components/icons/Icons.jsx";
 import "../styles/sheetmask.css";
@@ -65,7 +65,7 @@ const maskProducts = [
     priceNumber: 499,
     tone: "Ice-Blue Infusion",
     note: "Flood depleted skin with 7-layer hyaluronic acid and cooling glacier extract.",
-    src: pack1Img || img("pack-1.png"),
+    src: pack1Img || img("pack-1.webp"),
   },
   {
     id: "sm-dual-glow",
@@ -75,7 +75,7 @@ const maskProducts = [
     priceNumber: 549,
     tone: "Blush & Lavender",
     note: "Simultaneously balances the T-zone while intensely firming the lower contours.",
-    src: pack2Img || img("pack-2.png"),
+    src: pack2Img || img("pack-2.webp"),
   },
   {
     id: "sm-triple-repair",
@@ -85,7 +85,7 @@ const maskProducts = [
     priceNumber: 599,
     tone: "Triple Gradient Gel",
     note: "Our flagship three-zone formulation addressing pore refinement, depuffing, and firming.",
-    src: pack3Img || img("pack-3.png"),
+    src: pack3Img || img("pack-3.webp"),
   },
   {
     id: "sm-beauty-sleep",
@@ -95,7 +95,7 @@ const maskProducts = [
     priceNumber: 1799,
     tone: "Overnight Elixir",
     note: "A rich botanical sleeping cream infused with Kashmiri saffron and peptide complex.",
-    src: pack4Img || img("pack-4.png"),
+    src: pack4Img || img("pack-4.webp"),
   },
 ];
 
@@ -230,7 +230,7 @@ export default function SheetMask() {
       name: item.name,
       price: item.price,
       priceNumber: item.priceNumber,
-      src: item.src || pack1Img || img("pack-1.png"),
+      src: item.src || pack1Img || img("pack-1.webp"),
       size: item.pack || "Multi-Zone Hydrogel Mask",
     });
     setAddedProductId(item.id);
@@ -329,7 +329,7 @@ export default function SheetMask() {
               <div className="sheetmask-hero-sculpture-box">
                 <img
                   ref={maskRef}
-                  src={bannerSheetmaskImg || img("bnnersheetmask.png")}
+                  src={bannerSheetmaskImg || img("bnnersheetmask.webp")}
                   alt="Hydrogel Sheet Mask Innovation"
                   loading="eager"
                 />

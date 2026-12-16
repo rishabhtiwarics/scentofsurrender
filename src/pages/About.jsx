@@ -5,7 +5,7 @@ import FounderScrollSection from "../components/about/FounderScrollSection.jsx";
 import { img } from "../data/assets.js";
 
 export default function About() {
-  const founderImage = img("founder/founder.jpeg");
+  const founderImage = img("founder/founder.webp");
 
   return (
     <main>

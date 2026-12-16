@@ -43,7 +43,7 @@ export default function OurBeginningSection() {
             <div className="our-beginning-collage__card card-1">
               <div className="art">
                 <img
-                  src={img("instragram/inst1.jpeg")}
+                  src={img("instragram/inst1.webp")}
                   alt="Dramatic portrait"
                 />
               </div>
@@ -52,7 +52,7 @@ export default function OurBeginningSection() {
             <div className="our-beginning-collage__card card-2">
               <div className="art">
                 <img
-                  src={img("instragram/inst2.png")}
+                  src={img("instragram/inst2.webp")}
                   alt="Patterned texture"
                 />
               </div>
@@ -61,7 +61,7 @@ export default function OurBeginningSection() {
             <div className="our-beginning-collage__card card-3">
               <div className="art">
                 <img
-                  src={img("instragram/inst3.jpeg")}
+                  src={img("instragram/inst3.webp")}
                   alt="Abstract lines"
                 />
               </div>
@@ -70,7 +70,7 @@ export default function OurBeginningSection() {
             <div className="our-beginning-collage__card card-4">
               <div className="art">
                 <img
-                  src={img("instragram/inst4.jpeg")}
+                  src={img("instragram/inst4.webp")}
                   alt="Joyful group"
                 />
               </div>

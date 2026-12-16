@@ -1,30 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { CartIcon, MenuIcon, SearchIcon, UserIcon, ArrowIcon } from "../icons/Icons.jsx";
-import { img, products } from "../../data/assets.js";
+import { img } from "../../data/assets.js";
+import { useStore } from "../../context/StoreContext.jsx";
 import { useCart } from "../../context/CartContext.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { SHOPIFY_ACCOUNT_URL } from "../../lib/shopify/index.js";
 import ProductCard from "../shop/ProductCard.jsx";
 
 export default function Header() {
+  const { products } = useStore();
   const { cartCount, openCart, toggleMenu, isMenuOpen } = useCart();
-  const { isLoggedIn, user, logout, login } = useAuth();
   const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [isCatalogHovered, setIsCatalogHovered] = useState(false);
   const [isSearchHovered, setIsSearchHovered] = useState(false);
-  const [isUserHovered, setIsUserHovered] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const isCatalogActive = pathname === "/shop" || pathname === "/skin-care";
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
     const onScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 30);
-      setIsHidden(y > lastScrollY && y > 120);
-      lastScrollY = y;
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -32,15 +27,15 @@ export default function Header() {
   }, []);
 
   const searchResults = searchQuery.trim()
-    ? products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    ? products.filter((p) => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
     : [];
 
   return (
-    <div className={`header-fixed ${isScrolled ? "is-scrolled" : ""} ${isHidden ? "is-hidden" : ""}`}>
+    <div className={`header-fixed ${isScrolled ? "is-scrolled" : ""}`}>
       <header className="site-header">
         <nav className={`navbar ${isScrolled ? "is-scrolled" : ""}`}>
           <Link to="/" className="navbar__brand">
-            <img className="navbar__logo" src={img("Logo.png")} alt="SOS - Scent of Surrender" />
+            <img className="navbar__logo" src={img("Logo.webp")} alt="SOS - Scent of Surrender" />
           </Link>
           <ul className="navbar__links">
             <li><NavLink to="/" end>Home</NavLink></li>
@@ -84,7 +79,7 @@ export default function Header() {
                       onClick={() => setIsCatalogHovered(false)}
                     >
                       <div className="catalog-mega-thumb">
-                        <img src={img("pack-1.png")} alt="Skin Care" />
+                        <img src={img("pack-1.webp")} alt="Skin Care" />
                       </div>
                       <div className="catalog-mega-info">
                         <strong>Skin Care</strong>
@@ -100,7 +95,7 @@ export default function Header() {
           </ul>
           <div className="navbar__actions">
             <div className="icon-group">
-              <div 
+              <div
                 className="search-dropdown-wrapper"
                 onMouseEnter={() => setIsSearchHovered(true)}
                 onMouseLeave={() => {
@@ -115,10 +110,10 @@ export default function Header() {
                   <div className="search-mega-menu">
                     <div className="search-input-wrapper">
                       <SearchIcon size={18} className="search-input-icon" />
-                      <input 
-                        type="text" 
-                        className="mega-search-input" 
-                        placeholder="Search fragrances..." 
+                      <input
+                        type="text"
+                        className="mega-search-input"
+                        placeholder="Search fragrances..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         autoFocus
@@ -129,11 +124,11 @@ export default function Header() {
                         {searchResults.length > 0 ? (
                           <>
                             <div className="search-results-grid">
-                              {searchResults.slice(0, 4).map(product => (
+                              {searchResults.slice(0, 4).map((product) => (
                                 <ProductCard key={product.id} product={product} variant="search" />
                               ))}
                             </div>
-                            <div className="search-results-action" style={{ marginTop: '20px', textAlign: 'center' }}>
+                            <div className="search-results-action" style={{ marginTop: "20px", textAlign: "center" }}>
                               <Link to="/shop" className="btn-gold">
                                 Explore Now <ArrowIcon />
                               </Link>
@@ -141,7 +136,7 @@ export default function Header() {
                           </>
                         ) : (
                           <div className="search-no-results">
-                            <p>No fragrances found for "{searchQuery}"</p>
+                            <p>No fragrances found for &quot;{searchQuery}&quot;</p>
                           </div>
                         )}
                       </div>
@@ -149,41 +144,15 @@ export default function Header() {
                   </div>
                 )}
               </div>
-              
-              <div 
-                className="user-dropdown-wrapper"
-                onMouseEnter={() => setIsUserHovered(true)}
-                onMouseLeave={() => setIsUserHovered(false)}
-              >
-                <Link className="icon-btn icon-btn--account" aria-label="Account" to={isLoggedIn ? "/profile" : "/login"}>
-                  <UserIcon />
-                </Link>
-                {isUserHovered && (
-                  <div className="user-mega-menu">
-                    {isLoggedIn ? (
-                      <div className="user-menu-content">
-                        <div className="user-profile-header">
-                          <img src={user.avatar} alt="User Avatar" className="user-avatar" />
-                          <span className="user-name">{user.name}</span>
-                        </div>
-                        <div className="user-menu-actions">
-                          <Link to="/profile" className="btn-gold" style={{ width: '100%', marginBottom: '12px', textAlign: 'center', padding: '10px 24px', borderRadius: '999px', display: 'block', textDecoration: 'none' }}>My Profile</Link>
-                          <button onClick={logout} style={{ width: '100%', display: 'block', color: '#111', border: '1px solid rgba(200, 162, 78, 0.5)', background: 'transparent', padding: '10px 24px', borderRadius: '999px', cursor: 'pointer', fontWeight: '600' }}>Logout</button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="user-menu-content">
-                        <p className="user-menu-msg">Sign in for exclusive offers & fast checkout.</p>
-                        <div className="user-menu-actions">
-                          <Link to="/login" className="btn-gold" style={{ width: '100%', marginBottom: '12px', display: 'flex', justifyContent: 'center', padding: '10px 24px' }}>Login</Link>
-                          <Link to="/register" style={{ width: '100%', display: 'flex', justifyContent: 'center', color: '#111', border: '1px solid rgba(200, 162, 78, 0.5)', background: 'transparent', padding: '10px 24px', borderRadius: '999px', textDecoration: 'none', fontWeight: '600' }}>Register</Link>
 
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+              <a
+                className="icon-btn icon-btn--account"
+                aria-label="Account"
+                href={SHOPIFY_ACCOUNT_URL}
+              >
+                <UserIcon />
+              </a>
+
               <button
                 className="icon-btn icon-btn--cart"
                 aria-label="Cart"
@@ -209,5 +178,3 @@ export default function Header() {
     </div>
   );
 }
-
-

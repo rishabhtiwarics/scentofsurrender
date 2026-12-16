@@ -10,15 +10,19 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
 
   if (!product) return null;
 
+  const productUrl = `/product/${product.handle || product.id}`;
+  const isItemInCart = inCart && (inCart(product.defaultVariantId) || inCart(product.id));
+  const formattedPrice = product.symbolPrice || product.price;
+
   if (variant === "search") {
     return (
-      <Link to={`/product/${product.id}`} className="search-result-card">
+      <Link to={productUrl} className="search-result-card">
         <div className="search-result-img">
           <img src={product.src} alt={product.name} />
         </div>
         <div className="search-result-info">
           <h4>{product.name}</h4>
-          <span className="search-result-price">₹ {product.price}</span>
+          <span className="search-result-price">{formattedPrice}</span>
         </div>
         <button
           className="search-result-add"
@@ -28,7 +32,7 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
             addToCart(product);
           }}
         >
-          {inCart && inCart(product.id) ? (
+          {isItemInCart ? (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
           ) : (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
@@ -41,12 +45,12 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
   if (variant === "heroArrival") {
     return (
       <article className="hero-arrival-card">
-        <Link to="/shop" className="hero-arrival-card__image" aria-label={`Shop ${product.name}`}>
+        <Link to={productUrl} className="hero-arrival-card__image" aria-label={`Shop ${product.name}`}>
           <img src={product.src} alt={product.name} loading="lazy" />
         </Link>
         <div className="hero-arrival-card__body">
           <h3>{product.name}</h3>
-          <p>{product.price}.00</p>
+          <p>{product.price}</p>
         </div>
       </article>
     );
@@ -66,11 +70,16 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
           </div>
 
           <div className="new-arrival-card-btns">
-            <Link to="/shop" className="new-arrival-card-btn btn-shop" aria-label={`Shop ${product.name}`}>
+            <button
+              type="button"
+              className="new-arrival-card-btn btn-shop"
+              aria-label={`Add ${product.name} to cart`}
+              onClick={() => addToCart(product)}
+            >
               <span>Add To Cart</span>
               <ArrowIcon />
-            </Link>
-            <Link to="/shop" className="new-arrival-card-btn btn-view" aria-label={`View ${product.name}`}>
+            </button>
+            <Link to={productUrl} className="new-arrival-card-btn btn-view" aria-label={`View ${product.name}`}>
               <span>Shop Now</span>
               <ArrowIcon />
             </Link>
@@ -92,15 +101,14 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
   }
 
   const isShop = variant === "shop" || variant === "related";
-  const priceDisplay = isShop ? 'From ₹ 750' : `₹ ${product.price}`;
-
+  const priceDisplay = isShop ? `From ${formattedPrice}` : formattedPrice;
   const rating = product.rating || 5;
 
   return (
-    <Link to={`/product/${product.id}`} className={`product-card ${isShop ? 'shop-card' : ''}`}>
+    <Link to={productUrl} className={`product-card ${isShop ? "shop-card" : ""}`}>
       <div className="product-card__media">
         <img src={product.src} alt={product.name} className="main-img" />
-        <img src={img("product/beckgrond.png")} alt="" className="hover-img" />
+        <img src={product.hoverSrc || img("product/beckgrond.webp")} alt="" className="hover-img" />
       </div>
       <div className="product-card__info">
         <div className="product-card__text">
@@ -112,7 +120,9 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
           </div>
           <span className="price">
             {priceDisplay}
-            {isShop && <del className="old-price">₹ 999</del>}
+            {isShop && product.compareAtPrice && (
+              <del className="old-price">{product.compareAtPrice}</del>
+            )}
           </span>
         </div>
         <button
@@ -123,7 +133,7 @@ export default function ProductCard({ product, variant = "shop", index = 0 }) {
             addToCart(product);
           }}
         >
-          {inCart && inCart(product.id) ? (
+          {isItemInCart ? (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
           ) : (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>

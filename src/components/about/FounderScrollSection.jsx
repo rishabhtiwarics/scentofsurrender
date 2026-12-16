@@ -15,7 +15,7 @@ export default function FounderScrollSection() {
                     </span>
                     <div className="founder-banner__tick founder-banner__tick--tl"></div>
                     <div className="founder-scroll__media">
-                        <img src={img("founder/Co founder.jpeg")} alt="Co-Founder portrait" />
+                        <img src={img("founder/Co founder.webp")} alt="Co-Founder portrait" />
                     </div>
                     <div className="founder-banner__signature">
                         <div className="founder-banner__signature-mark" style={{background: 'var(--gold)'}}>AS</div>
@@ -43,28 +43,28 @@ export default function FounderScrollSection() {
             <div className="founder-scroll__gallery">
                 <div className="founder-scroll__col">
                     <div className="founder-scroll__track founder-scroll__track--down">
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst1.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst2.png")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst3.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst4.jpeg")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst1.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst2.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst3.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst4.webp")} alt="" /></div>
                         {/* duplicate set for seamless loop */}
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst1.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst2.png")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst3.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst4.jpeg")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst1.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst2.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst3.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst4.webp")} alt="" /></div>
                     </div>
                 </div>
                 <div className="founder-scroll__col">
                     <div className="founder-scroll__track founder-scroll__track--up">
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst5.png")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst6.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst7.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst8.png")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst5.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst6.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst7.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst8.webp")} alt="" /></div>
                         {/* duplicate set for seamless loop */}
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst5.png")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst6.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst7.jpeg")} alt="" /></div>
-                        <div className="founder-scroll__thumb"><img src={img("instragram/inst8.png")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst5.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst6.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst7.webp")} alt="" /></div>
+                        <div className="founder-scroll__thumb"><img src={img("instragram/inst8.webp")} alt="" /></div>
                     </div>
                 </div>
             </div>

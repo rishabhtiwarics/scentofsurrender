@@ -65,7 +65,7 @@ export default function Footer() {
         <div className="footer__info-block">
           <div className="footer__info-inner">
             <div className="footer__panel footer__panel--brand">
-              <img className="footer__logo" src={img("SOS_Logo_main.png")} alt="Scent of Surrender" />
+              <img className="footer__logo" src={img("SOS_Logo_main.webp")} alt="Scent of Surrender" />
               <p className="footer__copy">Luxury fragrances crafted for quiet confidence, lasting memories, and the art of surrendering to your signature scent.</p>
               <div className="footer__socials" aria-label="Social links">
                 <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookIcon /></a>
