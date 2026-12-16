@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { CartIcon, MenuIcon, SearchIcon, UserIcon, ArrowIcon } from "../icons/Icons.jsx";
 import { img } from "../../data/assets.js";
 import { useStore } from "../../context/StoreContext.jsx";
@@ -11,11 +11,26 @@ import ProductCard from "../shop/ProductCard.jsx";
 export default function Header() {
   const { products } = useStore();
   const { cartCount, openCart, toggleMenu, isMenuOpen } = useCart();
-  const { isLoggedIn, customer, isCustomerAuthConfigured, login } = useAuth();
+  const { isLoggedIn, customer, isCustomerAuthConfigured, login, logout } = useAuth();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
-  const handleAccountClick = () => {
-    if (!isLoggedIn && isCustomerAuthConfigured) {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isCatalogHovered, setIsCatalogHovered] = useState(false);
+  const [isSearchHovered, setIsSearchHovered] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const isCatalogActive = pathname === "/shop" || pathname === "/skin-care";
+
+  const userFirstName =
+    customer?.firstName ||
+    customer?.name?.split(" ")[0] ||
+    customer?.email?.split("@")[0] ||
+    "Account";
+  const userInitial = userFirstName.charAt(0).toUpperCase();
+
+  const handleGuestLoginClick = () => {
+    if (isCustomerAuthConfigured) {
       login({ returnTo: pathname || "/" }).catch(() => {
         if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
           window.location.href = SHOPIFY_ACCOUNT_URL;
@@ -27,11 +42,12 @@ export default function Header() {
       window.location.href = SHOPIFY_ACCOUNT_URL;
     }
   };
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isCatalogHovered, setIsCatalogHovered] = useState(false);
-  const [isSearchHovered, setIsSearchHovered] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const isCatalogActive = pathname === "/shop" || pathname === "/skin-care";
+
+  const handleLogoutClick = async () => {
+    setIsUserMenuOpen(false);
+    await logout();
+    navigate("/");
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -161,16 +177,80 @@ export default function Header() {
                 )}
               </div>
 
-              <button
-                type="button"
-                className={`icon-btn icon-btn--account ${isLoggedIn ? "is-logged-in" : ""}`}
-                aria-label={isLoggedIn ? `Account (${customer?.name || "Signed in"})` : "Sign in"}
-                title={isLoggedIn ? `Signed in as ${customer?.name || customer?.email}` : "Sign in or create an account"}
-                onClick={handleAccountClick}
-              >
-                <UserIcon />
-                {isLoggedIn && <span className="account-status-dot" aria-hidden="true" />}
-              </button>
+              {isLoggedIn ? (
+                <div
+                  className="sos-user-dropdown"
+                  onMouseEnter={() => setIsUserMenuOpen(true)}
+                  onMouseLeave={() => setIsUserMenuOpen(false)}
+                >
+                  <button
+                    type="button"
+                    className="sos-user-trigger icon-btn--account"
+                    aria-expanded={isUserMenuOpen}
+                    aria-label={`Account menu for ${customer?.name || userFirstName}`}
+                    onClick={() => setIsUserMenuOpen((prev) => !prev)}
+                  >
+                    <span className="sos-user-trigger__avatar">{userInitial}</span>
+                    <span className="sos-user-trigger__name">{userFirstName}</span>
+                    <svg
+                      className={`sos-user-trigger__chevron ${isUserMenuOpen ? "is-open" : ""}`}
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 6l4 4 4-4"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  {isUserMenuOpen && (
+                    <div className="sos-user-mega-menu" role="menu">
+                      <div className="sos-user-mega-menu__head">
+                        <span className="sos-user-mega-menu__avatar">{userInitial}</span>
+                        <div className="sos-user-mega-menu__info">
+                          <strong>{customer?.name || userFirstName}</strong>
+                          {customer?.email && <span>{customer.email}</span>}
+                        </div>
+                      </div>
+
+                      <div className="sos-user-mega-menu__actions">
+                        <Link
+                          to="/account"
+                          className="sos-user-mega-menu__primary"
+                          onClick={() => setIsUserMenuOpen(false)}
+                          role="menuitem"
+                        >
+                          <span>My Account</span>
+                          <ArrowIcon />
+                        </Link>
+                        <button
+                          type="button"
+                          className="sos-user-mega-menu__logout"
+                          onClick={handleLogoutClick}
+                          role="menuitem"
+                        >
+                          Logout
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="icon-btn icon-btn--account"
+                  aria-label="Sign in"
+                  title="Sign in or create an account"
+                  onClick={handleGuestLoginClick}
+                >
+                  <UserIcon />
+                </button>
+              )}
 
               <button
                 className="icon-btn icon-btn--cart"

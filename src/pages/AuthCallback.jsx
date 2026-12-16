@@ -16,8 +16,7 @@ export default function AuthCallback() {
 
     handleAuthCallback(window.location.search).then((res) => {
       if (res.ok) {
-        const target = !res.returnTo || res.returnTo === "/account" ? "/" : res.returnTo;
-        navigate(target, { replace: true });
+        navigate(res.returnTo || "/", { replace: true });
       } else {
         setErrorMsg(res.error || "Could not complete sign in.");
       }

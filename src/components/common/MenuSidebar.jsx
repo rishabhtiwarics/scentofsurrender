@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ArrowIcon, CartIcon, CloseIcon } from "../icons/Icons.jsx";
 import { img } from "../../data/assets.js";
 import { useCart } from "../../context/CartContext.jsx";
@@ -8,12 +8,20 @@ import { SHOPIFY_ACCOUNT_URL } from "../../lib/shopify/index.js";
 
 export default function MenuSidebar() {
   const { isMenuOpen, closeMenu, cartCount } = useCart();
-  const { isLoggedIn, customer, isCustomerAuthConfigured, login } = useAuth();
+  const { isLoggedIn, customer, isCustomerAuthConfigured, login, logout } = useAuth();
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const handleAccountClick = () => {
+  const userFirstName =
+    customer?.firstName ||
+    customer?.name?.split(" ")[0] ||
+    customer?.email?.split("@")[0] ||
+    "Member";
+  const userInitial = userFirstName.charAt(0).toUpperCase();
+
+  const handleSignInClick = () => {
     closeMenu();
-    if (!isLoggedIn && isCustomerAuthConfigured) {
+    if (isCustomerAuthConfigured) {
       login({ returnTo: window.location.pathname || "/" }).catch(() => {
         if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
           window.location.href = SHOPIFY_ACCOUNT_URL;
@@ -24,6 +32,12 @@ export default function MenuSidebar() {
     if (SHOPIFY_ACCOUNT_URL && SHOPIFY_ACCOUNT_URL !== "#") {
       window.location.href = SHOPIFY_ACCOUNT_URL;
     }
+  };
+
+  const handleLogoutClick = async () => {
+    closeMenu();
+    await logout();
+    navigate("/");
   };
 
   return (
@@ -105,19 +119,49 @@ export default function MenuSidebar() {
                   <ArrowIcon />
                 </NavLink>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={handleAccountClick}
-                  className="menu-sidebar__link menu-sidebar__catalog-btn"
-                >
-                  <span>{isLoggedIn ? `My Account (${customer?.firstName || "Signed In"})` : "Sign In"}</span>
-                  <ArrowIcon />
-                </button>
-              </li>
+              {!isLoggedIn && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={handleSignInClick}
+                    className="menu-sidebar__link menu-sidebar__catalog-btn"
+                  >
+                    <span>Sign In</span>
+                    <ArrowIcon />
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
+
+        {isLoggedIn && (
+          <div className="sos-sidebar-user">
+            <div className="sos-sidebar-user__head">
+              <span className="sos-sidebar-user__avatar">{userInitial}</span>
+              <div className="sos-sidebar-user__info">
+                <strong>{customer?.name || userFirstName}</strong>
+                {customer?.email && <span>{customer.email}</span>}
+              </div>
+            </div>
+            <div className="sos-sidebar-user__actions">
+              <Link
+                to="/account"
+                onClick={closeMenu}
+                className="sos-sidebar-user__acct-btn"
+              >
+                My Account
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogoutClick}
+                className="sos-sidebar-user__logout-btn"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="menu-sidebar__bottom">
           <Link
